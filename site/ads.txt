@@ -1,0 +1,6 @@
+# ads.txt — 다이소 아기 교구 찾기
+# 배포 전에 아래 pub-XXXXXXXXXXXXXXXX 자리에 실제 Google AdSense 게시자 ID를 넣어 주세요.
+# (ID가 없으면 이 파일은 그대로 두어도 페이지 동작에는 영향이 없습니다.)
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+
+# Kakao AdFit(웹)을 쓸 경우 광고주가 요구하는 판매자 정보 줄을 여기에 추가하세요.

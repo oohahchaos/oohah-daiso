@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다이소 아기 교구 찾기</title>
+<meta name="description" content="개월수를 고르면 다이소 아기·유아 교구를 발달 영역별로 골라 주는 카탈로그. 품번·가격·매장 재고와 진열 위치까지 한 번에 확인하세요.">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="app-build" content="2026-12-20-daiso-stock-v2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="다이소 아기 교구 찾기">
+<meta property="og:description" content="0개월부터 5세까지, 개월수에 맞는 다이소 교구 470여 종. 발달 영역·가격으로 골라 장바구니 메모까지.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="OOHAH CHAOS">
+<!--
+  ▼ 광고 자리 (배포 시 주석을 풀고 ID만 바꿔 주세요)
+  Google AdSense:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  Kakao AdFit (웹):
+  <script async src="https://t1.daumcdn.net/kas/static/ba.min.js"></script>
+-->
+<style>
+:root{
+  --bg:#FBF6EE; --paper:#FFFDF8; --paper2:#FFF7EA;
+  --ink:#2B2621; --ink2:#6F6558; --ink3:#9A8F80;
+  --line:#E8DDCA; --line2:#F0E7D6;
+  --orange:#EF5B24; --orange-soft:#FDE7D8; --orange-ink:#A63A10;
+  --mint:#3F8F6E; --mint-soft:#E3F1E8; --mint-ink:#2C6A51;
+  --shadow:0 1px 0 rgba(43,38,33,.04), 0 6px 18px -10px rgba(43,38,33,.25);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17140F; --paper:#211D17; --paper2:#2A251D;
+    --ink:#F3EADB; --ink2:#C0B4A2; --ink3:#8C8173;
+    --line:#3A332A; --line2:#2E2821;
+    --orange:#FF7A45; --orange-soft:#3D2517; --orange-ink:#FFB08A;
+    --mint:#79C2A2; --mint-soft:#1F2E27; --mint-ink:#9FD8BE;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 22px -14px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:Pretendard, "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  font-size:15px; line-height:1.6; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+h1,h2,h3{margin:0; font-family:Jua, Pretendard, system-ui, sans-serif; font-weight:400; letter-spacing:-.01em}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer}
+a{color:inherit}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px}
+
+/* ── 머리 ── */
+.masthead{padding:22px 0 10px}
+.mast-top{display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.14em; color:var(--ink3); text-transform:uppercase}
+.mast-top .dot{width:7px; height:7px; border-radius:50%; background:var(--orange)}
+.mast-top .sp{flex:1}
+h1{font-size:27px; line-height:1.25; margin:10px 0 7px}
+h1 em{font-style:normal; color:var(--orange)}
+.lede{margin:0; color:var(--ink2); font-size:13.5px; line-height:1.65}
+.lede b{color:var(--ink); font-weight:600}
+
+/* ── 모드 전환 ── */
+.modes{display:flex; gap:6px; margin:18px 0 4px; background:var(--paper2); border:1px solid var(--line); border-radius:12px; padding:4px}
+.modes button{flex:1; min-width:0; border:0; background:transparent; border-radius:9px; padding:9px 6px; font-size:13px; font-weight:600; color:var(--ink2)}
+.modes button.on{background:var(--paper); color:var(--ink); box-shadow:var(--shadow)}
+
+/* ── 연령 탭 ── */
+.ages{display:flex; gap:6px; overflow-x:auto; padding:12px 0 2px; scrollbar-width:none}
+.ages::-webkit-scrollbar{display:none}
+.ages button{flex:0 0 auto; border:1px solid var(--line); background:var(--paper); color:var(--ink2); border-radius:999px; padding:8px 11px; font-size:12.5px; white-space:nowrap}
+.ages button.on{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600}
+
+/* ── 개월수 ── */
+.months{display:flex; align-items:center; gap:10px; margin-top:12px; padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.months label{font-size:12px; color:var(--ink3); flex:0 0 auto}
+.months .numwrap{display:flex; align-items:baseline; gap:3px; flex:0 0 auto}
+.months input[type=number]{
+  width:62px; padding:4px 6px; font-size:19px; font-weight:700; text-align:right;
+  font-family:"Barlow Condensed", Pretendard, sans-serif; letter-spacing:.02em;
+  background:var(--paper2); border:1px solid var(--line); border-radius:8px; color:var(--ink);
+  -moz-appearance:textfield; appearance:textfield;
+}
+.months input[type=number]::-webkit-outer-spin-button,
+.months input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.months .u{font-size:12px; color:var(--ink2)}
+.months input[type=range]{flex:1 1 auto; min-width:60px; height:22px; -webkit-appearance:none; appearance:none; background:transparent}
+.months input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:var(--line2)}
+.months input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; margin-top:-7px; border-radius:50%; background:var(--orange); border:2px solid var(--paper); box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.months input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:var(--line2)}
+.months input[type=range]::-moz-range-thumb{width:16px; height:16px; border:2px solid var(--paper); border-radius:50%; background:var(--orange)}
+:focus-visible{outline:2px solid var(--orange); outline-offset:2px}
+.months input[type=number]:focus{outline:2px solid var(--orange); outline-offset:1px}
+.fromcheck{display:flex; flex-wrap:wrap; gap:3px 8px; align-items:baseline; margin:12px 0 0; padding:10px 13px; background:var(--orange-soft); border:1px solid var(--orange); border-radius:var(--r)}
+.fromcheck .fc-k{font-size:11px; font-weight:700; color:var(--orange-ink); letter-spacing:-.01em}
+.fromcheck .fc-t{font-size:11.5px; color:var(--ink2); line-height:1.5}
+.fromcheck .fc-t b{color:var(--ink); font-weight:650}
+
+/* ── 발달 포인트 ── */
+.dev{margin-top:14px; position:relative; background:var(--mint-soft); border-radius:var(--r); padding:16px 16px 14px 18px; overflow:hidden}
+.dev::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--mint)}
+.dev-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.dev-head b{font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:19px; color:var(--mint-ink)}
+.dev-head span{font-size:12px; color:var(--mint-ink); opacity:.85}
+.dev ul{margin:10px 0 0; padding-left:16px; color:var(--mint-ink); font-size:13px; line-height:1.7}
+.dev ul li::marker{color:var(--mint)}
+.dev .hint{margin:10px 0 0; font-size:12.5px; color:var(--mint-ink); background:rgba(255,255,255,.5); border-radius:9px; padding:8px 10px}
+@media (prefers-color-scheme: dark){ .dev .hint{background:rgba(0,0,0,.22)} }
+
+/* ── 필터 ── */
+.filters{margin-top:16px}
+.rowlabel{font-size:11px; letter-spacing:.1em; color:var(--ink3); margin:0 0 7px}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:9px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto; border:1px solid var(--line); background:var(--paper); color:var(--ink2); border-radius:9px; padding:6px 11px; font-size:12.5px}
+.chips button.on{background:var(--orange-soft); border-color:var(--orange); color:var(--orange-ink); font-weight:600}
+.search{margin-top:2px; position:relative}
+.search input{
+  width:100%; padding:11px 13px 11px 36px; font-size:14px; font-family:inherit;
+  background:var(--paper); border:1px solid var(--line); border-radius:11px; color:var(--ink);
+}
+.search input::placeholder{color:var(--ink3)}
+.search::before{content:"⌕"; position:absolute; left:13px; top:50%; transform:translateY(-50%); font-size:17px; color:var(--ink3)}
+
+.count{margin:16px 0 10px; font-size:12.5px; color:var(--ink2)}
+.count b{color:var(--orange); font-weight:700; font-size:13.5px}
+
+/* ── 카드 ── */
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(158px,1fr)); gap:11px}
+.tag{
+  position:relative; min-width:0; display:flex; flex-direction:column; text-align:left;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:10px 10px 9px; box-shadow:var(--shadow); cursor:pointer;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.tag:active{transform:scale(.985)}
+.tag.is-in{border-color:var(--orange)}
+/* 가격표 펀치 구멍 */
+.tag::before{
+  content:""; position:absolute; top:-5px; left:50%; margin-left:-5px; width:10px; height:10px; border-radius:50%;
+  background:var(--bg); border:1px solid var(--line);
+}
+.tag-head{display:flex; align-items:center; gap:6px; font-size:10px; color:var(--ink3); font-variant-numeric:tabular-nums}
+.tag-head .sku{font-family:"JetBrains Mono", ui-monospace, monospace; letter-spacing:-.02em}
+.tag-head .band{background:var(--paper2); border:1px solid var(--line2); border-radius:5px; padding:1px 5px; font-size:9.5px; color:var(--ink2)}
+.tag-img{margin:8px -2px 8px; border-radius:10px; background:var(--paper2); overflow:hidden; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center}
+.tag-img img{width:100%; height:100%; object-fit:cover; display:block}
+.tag-img .ph{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:24px; opacity:.4; line-height:1}
+.tag-img .ph i{font-style:normal; font-size:10px; letter-spacing:.02em}
+.tag-price{display:flex; align-items:baseline; gap:2px; color:var(--orange); font-family:"Barlow Condensed", Jua, sans-serif}
+.tag-price b{font-size:23px; font-weight:700; line-height:1; letter-spacing:.01em}
+.tag-price span{font-size:11px; font-weight:600}
+.tag-name{font-family:Pretendard, system-ui, sans-serif; font-size:12.5px; font-weight:600; line-height:1.45; margin:3px 0 0;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.tag-skills{display:flex; flex-wrap:wrap; gap:3px; margin-top:6px}
+.badge{font-size:9.5px; padding:2px 6px; border-radius:5px; background:var(--paper2); border:1px solid var(--line2); color:var(--ink2); white-space:nowrap}
+.tag-tip{margin:7px 0 0; font-size:11.5px; line-height:1.55; color:var(--ink2);
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.tag-actions{display:flex; gap:5px; margin-top:auto; padding-top:9px}
+.tag-actions button{border-radius:8px; padding:7px 0; font-size:11.5px; font-weight:600; border:1px solid var(--line)}
+.btn-add{flex:1 1 auto; min-width:0; background:var(--orange); border-color:var(--orange)!important; color:#fff}
+.tag.is-in .btn-add{background:var(--paper2); color:var(--orange-ink); border-color:var(--orange)!important}
+.btn-ghost{flex:0 0 auto; padding:7px 9px!important; background:var(--paper); color:var(--ink2)}
+
+.empty{margin:34px 0; text-align:center; color:var(--ink2); font-size:13px}
+.empty b{display:block; font-family:Jua, sans-serif; font-weight:400; font-size:17px; color:var(--ink); margin-bottom:6px}
+
+/* ── 실시간 검색 ── */
+.live-head{margin-top:16px}
+.live-form{display:flex; gap:7px; margin-top:10px}
+.live-form input{
+  flex:1 1 auto; min-width:0; padding:12px 13px; font-size:14px; font-family:inherit;
+  background:var(--paper); border:1px solid var(--line); border-radius:11px; color:var(--ink);
+}
+.live-form button{flex:0 0 auto; padding:0 15px; background:var(--ink); color:var(--bg); border:0; border-radius:11px; font-weight:600; font-size:13px}
+.live-opts{display:flex; align-items:center; gap:7px; margin-top:10px; font-size:12.5px; color:var(--ink2)}
+.live-opts input{accent-color:var(--orange); width:16px; height:16px}
+.live-note{margin-top:12px; font-size:12.5px; color:var(--ink2); line-height:1.6}
+.live-note.warn{background:var(--paper2); border:1px solid var(--line); border-radius:11px; padding:11px 12px}
+.live-note a{color:var(--orange-ink); text-decoration:underline; text-underline-offset:2px}
+.live-note b{color:var(--ink)}
+.fallback-actions{display:flex; gap:7px; margin-top:10px}
+.fallback-actions[hidden]{display:none}
+.fallback-actions .btn{font-size:13px; padding:12px 8px}
+.fallback-actions .btn.primary{flex:1.4 1 0}
+.url-line{margin:8px 0 0; padding:9px 11px; font-family:"JetBrains Mono", ui-monospace, monospace; font-size:11.5px; line-height:1.5; color:var(--ink2); background:var(--paper); border:1px dashed var(--line); border-radius:10px; word-break:break-all; -webkit-user-select:text; user-select:text}
+.url-line[hidden]{display:none}
+.stock-fallback{padding:0 16px 2px}
+.stock-fallback[hidden]{display:none}
+.stock-fallback .btn{margin-top:0; width:100%}
+.stock-fallback .fb-msg{font-size:12.5px; line-height:1.6; color:var(--ink2); background:var(--paper2); border:1px solid var(--line); border-radius:11px; padding:10px 12px; margin:0 0 7px}
+.stock-fallback .fb-msg b{color:var(--ink); font-family:"JetBrains Mono", ui-monospace, monospace}
+
+/* ── 하단 고지 ── */
+footer{margin:40px 0 0; padding-top:22px; border-top:1px solid var(--line)}
+.ad-slot-top{display:none}
+.ad-slot-bottom{display:flex; flex-direction:column; gap:9px}
+.house{
+  display:flex; align-items:center; gap:12px; text-decoration:none;
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:14px 15px; box-shadow:var(--shadow);
+}
+.house .mark{width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--bg); display:flex; align-items:center; justify-content:center; font-family:Jua, sans-serif; font-size:15px; flex:0 0 auto}
+.house .txt{min-width:0; flex:1 1 auto}
+.house .k{display:block; font-family:"Barlow Condensed", Pretendard, sans-serif; letter-spacing:.18em; font-size:11px; color:var(--ink3)}
+.house .t{display:block; font-size:13.5px; font-weight:600}
+.house .arrow{color:var(--ink3); flex:0 0 auto}
+.share{width:100%; padding:13px; border-radius:var(--r); border:1px solid var(--line); background:var(--paper); font-size:13.5px; font-weight:600}
+.fineprint{margin:16px 0 0; font-size:11px; line-height:1.7; color:var(--ink3)}
+
+/* ── 장바구니 바 ── */
+.cartbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--bg) 62%, transparent);
+}
+.cartbar[hidden]{display:none}
+.cartbar .inner{
+  max-width:760px; margin:0 auto; display:flex; align-items:center; gap:12px;
+  background:var(--ink); color:var(--bg); border-radius:16px; padding:12px 14px;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.55); cursor:pointer;
+}
+.cartbar .basket{font-size:19px}
+.cartbar .sum{flex:1 1 auto; min-width:0; font-size:12px; opacity:.75}
+.cartbar .sum b{display:block; font-size:15px; opacity:1; font-family:Jua, sans-serif; font-weight:400}
+.cartbar button{flex:0 0 auto; background:var(--orange); color:#fff; border:0; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700}
+.cartbar .sum>span{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cartbar .qclear{width:34px; height:34px; padding:0; border-radius:50%; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:inherit; font-size:14px; font-weight:400; line-height:1; display:flex; align-items:center; justify-content:center}
+.cartbar .qclear:active{background:var(--orange); border-color:var(--orange)}
+.cartbar .open{padding:10px 12px}
+
+/* ── 시트 ── */
+.sheet{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; justify-content:flex-end}
+.sheet[hidden]{display:none}
+.sheet .scrim{position:absolute; inset:0; background:rgba(30,24,18,.5); backdrop-filter:blur(2px)}
+.panel{
+  position:relative; background:var(--bg); border-radius:20px 20px 0 0;
+  max-height:86vh; display:flex; flex-direction:column;
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px -10px rgba(0,0,0,.4);
+  animation:up .22s ease;
+}
+@keyframes up{from{transform:translateY(22px); opacity:.6} to{transform:none; opacity:1}}
+.panel-head{display:flex; align-items:flex-start; gap:10px; padding:16px 16px 10px}
+.panel-head h2{font-size:19px; line-height:1.3; min-width:0; flex:1 1 auto}
+.panel-head .close{border:1px solid var(--line); background:var(--paper); width:32px; height:32px; border-radius:50%; font-size:15px; line-height:1; flex:0 0 auto}
+.panel-body{overflow-y:auto; padding:0 16px 6px; -webkit-overflow-scrolling:touch}
+.panel-foot{padding:10px 16px 0; display:flex; gap:7px}
+
+/* 상세 */
+.detail-img{width:100%; aspect-ratio:1/1; object-fit:cover; background:var(--paper2); border-radius:14px; display:block}
+.detail-price{display:flex; align-items:baseline; gap:3px; margin:12px 0 2px; color:var(--orange); font-family:"Barlow Condensed", Jua, sans-serif}
+.detail-price b{font-size:30px; font-weight:700; line-height:1}
+.detail-price span{font-size:13px; font-weight:600}
+.detail-name{font-family:Jua, sans-serif; font-weight:400; font-size:20px; line-height:1.35; margin:0 0 8px}
+.meta{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px}
+.meta .badge{font-size:11px; padding:3px 8px}
+.tipbox{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:9px}
+.tipbox .lbl{font-size:10.5px; letter-spacing:.1em; color:var(--ink3); margin-bottom:5px}
+.tipbox p{margin:0; font-size:13.5px; line-height:1.66}
+.tipbox.warn{background:var(--orange-soft); border-color:var(--orange)}
+.tipbox.warn .lbl{color:var(--orange-ink)}
+.tipbox.warn p{color:var(--orange-ink)}
+.btn{flex:1 1 0; min-width:0; padding:13px 10px; border-radius:12px; border:1px solid var(--line); background:var(--paper); font-size:13.5px; font-weight:700; text-align:center; text-decoration:none; display:block}
+.btn.primary{background:var(--orange); border-color:var(--orange); color:#fff}
+.btn.dark{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+
+/* 장바구니 */
+.cart-list{list-style:none; margin:0; padding:0}
+.cart-list li{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px dashed var(--line)}
+.cart-list .c-thumb{width:46px; height:46px; border-radius:9px; background:var(--paper2); object-fit:cover; flex:0 0 auto}
+.cart-list .c-main{flex:1 1 auto; min-width:0}
+.cart-list .c-name{font-size:13px; font-weight:600; line-height:1.4; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cart-list .c-meta{font-size:11px; color:var(--ink3); font-family:"JetBrains Mono", ui-monospace, monospace}
+.cart-list .c-price{font-size:13px; font-weight:700; color:var(--orange); flex:0 0 auto}
+.cart-list .c-del{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink2); font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; padding:0; flex:0 0 auto}
+.cart-list .c-del:active{background:var(--orange-soft); color:var(--orange-ink); border-color:var(--orange)}
+.cart-total{display:flex; justify-content:space-between; align-items:baseline; padding:14px 0 4px; font-size:13px; color:var(--ink2)}
+.cart-total b{font-family:Jua, sans-serif; font-weight:400; font-size:20px; color:var(--ink)}
+.copyarea{width:100%; min-height:120px; margin-top:10px; padding:12px; font-family:"JetBrains Mono", ui-monospace, monospace; font-size:12px; line-height:1.7; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:11px; resize:vertical}
+.cart-empty{padding:26px 0; text-align:center; color:var(--ink2); font-size:13px}
+.cart-head{display:flex; align-items:center; gap:8px; padding:2px 0 4px}
+.cart-head .c-count{flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--ink2)}
+.cart-head .c-count b{color:var(--ink); font-weight:700}
+.cart-head .c-clear{flex:0 0 auto; border:1px solid var(--line); background:var(--paper); color:var(--orange-ink); border-radius:10px; padding:7px 12px; font-size:12px; font-weight:700}
+.cart-head .c-clear:active{background:var(--orange-soft); border-color:var(--orange)}
+.btn[disabled]{opacity:.42}
+
+/* 재고 */
+.stock-form{display:flex; gap:7px; margin:4px 0 10px}
+.stock-form input{flex:1 1 auto; min-width:0; padding:12px 13px; font-size:14px; font-family:inherit; background:var(--paper); border:1px solid var(--line); border-radius:11px; color:var(--ink)}
+.stock-form button{flex:0 0 auto; padding:0 14px; border-radius:11px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font-size:13px; font-weight:700}
+.stock-sum{font-size:12.5px; color:var(--ink2); margin:0 0 10px; line-height:1.6}
+.stock-sum b{color:var(--ink)}
+.stores{display:flex; flex-direction:column; gap:7px}
+.store{
+  display:grid; grid-template-columns:1fr auto; gap:2px 10px; text-align:left;
+  background:var(--paper); border:1px solid var(--line); border-radius:11px; padding:11px 12px; width:100%;
+}
+.store .s-name{font-size:13.5px; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.store .s-qty{font-size:12px; font-weight:700; color:var(--mint-ink); background:var(--mint-soft); border-radius:6px; padding:1px 7px; align-self:center}
+.store .s-qty.zero{color:var(--ink3); background:var(--paper2)}
+.store .s-meta{grid-column:1/-1; font-size:11px; color:var(--ink3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.store .s-loc{grid-column:1/-1; font-size:11.5px; color:var(--orange-ink); background:var(--orange-soft); border-radius:6px; padding:4px 8px; margin-top:4px}
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:calc(104px + env(safe-area-inset-bottom)); transform:translate(-50%,10px);
+  background:var(--ink); color:var(--bg); font-size:12.5px; padding:10px 15px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:.18s ease; z-index:80; max-width:86vw; text-align:center;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.toast.act{pointer-events:auto; display:flex; align-items:center; gap:10px; border-radius:16px; text-align:left}
+.toast .t-act{flex:0 0 auto; border:1px solid rgba(255,255,255,.45); background:transparent; color:inherit; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px}
+.toast.top{bottom:auto; top:calc(18px + env(safe-area-inset-top)); transform:translate(-50%,-10px)}
+.toast.top.on{transform:translate(-50%,0)}
+
+@media (min-width:620px){
+  h1{font-size:34px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr)); gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-top"><span class="dot"></span><span>다이소 놀이 카탈로그</span><span class="sp"></span><span>1,000 ~ 5,000원</span></div>
+    <h1>우리 아기 <em>다이소 교구</em> 찾기</h1>
+    <p class="lede">개월수를 고르면 그 시기에 맞는 교구만 남겨 드려요. 다이소 완구·교구 <b>470여 종</b>을 직접 골라 발달 영역과 놀이 팁까지 붙였습니다. 가격은 모두 다이소 기준, <b>품번까지 그대로</b> 적었어요. 마음에 드는 건 담아서 매장에서 한 번에 확인하세요.</p>
+  </header>
+
+  <nav class="modes" id="modes">
+    <button data-mode="pick" class="on">월령별 추천</button>
+    <button data-mode="live">🔍 다이소 실시간 검색</button>
+  </nav>
+
+  <!-- 월령별 추천 -->
+  <section id="view-pick">
+    <div class="fromcheck" id="fromCheck" hidden>
+      <span class="fc-k" id="fromCheckK">발달 체크에서 넘어왔어요</span>
+      <span class="fc-t" id="fromCheckT"></span>
+    </div>
+    <div class="ages" id="ageTabs"></div>
+
+    <div class="months">
+      <label for="monthNum">개월수</label>
+      <div class="numwrap"><input type="number" id="monthNum" min="0" max="84" placeholder="--" inputmode="numeric"><span class="u">개월</span></div>
+      <input type="range" id="monthRange" min="0" max="84" value="24" aria-label="개월수 슬라이더">
+    </div>
+
+    <div class="dev" id="devCard" hidden>
+      <div class="dev-head"><b id="devTitle"></b><span id="devSub"></span></div>
+      <ul id="devPoints"></ul>
+      <p class="hint" id="devHint"></p>
+    </div>
+
+    <div class="filters">
+      <p class="rowlabel">발달 영역</p>
+      <div class="chips" id="skillChips"></div>
+      <p class="rowlabel">가격</p>
+      <div class="chips" id="priceChips"></div>
+      <div class="search"><input type="search" id="q" placeholder="교구 이름으로 찾기 (예: 실로폰, 퍼즐)" autocomplete="off"></div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><b>이 조건엔 교구가 없어요</b>개월수를 넓히거나 필터를 하나 풀어 보세요.</div>
+  </section>
+
+  <!-- 실시간 검색 -->
+  <section id="view-live" hidden>
+    <div class="live-head">
+      <p class="lede">다이소 상품 전체에서 지금 검색해요. 카탈로그에 없는 상품도 찾을 수 있고, <b>매장 재고와 진열 위치</b>까지 바로 확인됩니다.</p>
+      <form class="live-form" id="liveForm">
+        <input type="search" id="liveQ" placeholder="예: 원목 블록, 물감, 소꿉" autocomplete="off">
+        <button type="submit">검색</button>
+      </form>
+      <label class="live-opts"><input type="checkbox" id="petFilter" checked> 펫·생활용품 등 아기 교구가 아닌 상품 숨기기</label>
+      <div class="live-note" id="liveNote">검색어를 넣고 <b>검색</b>을 눌러 주세요.</div>
+    </div>
+    <div class="fallback-actions" id="liveFallback" hidden>
+      <a class="btn primary" id="dmSearchA" href="https://www.daisomall.co.kr/ds/dst/SCR_DST_0015" target="_blank" rel="noopener">다이소몰에서 전체 검색하기</a>
+      <button class="btn" id="dmSearchCopy" type="button" data-url="https://www.daisomall.co.kr/ds/dst/SCR_DST_0015">주소 복사</button>
+    </div>
+    <p class="url-line" id="dmSearchUrl" hidden></p>
+    <div class="grid" id="liveGrid" style="margin-top:14px"></div>
+  </section>
+
+  <footer>
+    <!-- 광고: 상단 슬롯 (기본 숨김) -->
+    <div class="ad-slot-top" aria-hidden="true">
+      <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+    </div>
+
+    <div class="ad-slot-bottom">
+      <a class="house" href="https://blog.naver.com/oohahchaos" target="_blank" rel="noopener">
+        <span class="mark">ㅇ</span>
+        <span class="txt"><span class="k">OOHAH CHAOS</span><span class="t">살림·육아 아이디어 더 보기</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <button class="share" id="shareBtn">이 카탈로그 공유하기</button>
+    </div>
+
+    <p class="fineprint">
+      가격과 재고는 다이소몰 공개 정보를 기준으로 한 시점에 확인한 값이에요. 매장마다 재고와 가격이 다를 수 있으니 방문 전 매장에 확인해 주세요.<br>
+      상품 이미지 © 다이소 · 교구 분류와 놀이 팁은 이 카탈로그에서 정리한 내용입니다. · 만든 날 2026.12.07
+    </p>
+  </footer>
+</div>
+
+<!-- 장바구니 바 -->
+<div class="cartbar" id="cartBar" hidden>
+  <div class="inner">
+    <span class="basket">🧺</span>
+    <span class="sum"><b id="cartSum">0개 · 0원</b><span>매장에서 품번으로 찾아보세요</span></span>
+    <button id="cartQuickClear" class="qclear" aria-label="장바구니 전체 비우기" title="전체 비우기">✕</button>
+    <button id="cartOpen" class="open" aria-label="장바구니 메모 열기">메모</button>
+  </div>
+</div>
+
+<!-- 상세 시트 -->
+<div class="sheet" id="detailSheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="panel-head"><h2 id="detailName" style="font-size:15px;font-family:Pretendard,sans-serif;font-weight:600;color:var(--ink2)">상품 정보</h2><button class="close" data-close aria-label="닫기">✕</button></div>
+    <div class="panel-body" id="detailBody"></div>
+    <div class="panel-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<!-- 장바구니 시트 -->
+<div class="sheet" id="cartSheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="panel-head"><h2 id="cartTitle">쇼핑 메모</h2><button class="close" data-close aria-label="닫기">✕</button></div>
+    <div class="panel-body" id="cartBody"></div>
+    <div class="panel-foot">
+      <button class="btn dark" id="cartCopy">품번까지 복사</button>
+      <button class="btn" id="cartClear" style="flex:0 0 auto;padding-left:14px;padding-right:14px">전체 비우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 재고 시트 -->
+<div class="sheet" id="stockSheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="stockTitle">
+    <div class="panel-head"><h2 id="stockTitle">매장 재고</h2><button class="close" data-close aria-label="닫기">✕</button></div>
+    <div class="panel-body" id="stockBody"></div>
+    <div class="stock-fallback" id="stockFallback" hidden>
+      <p class="fb-msg" id="stockFallbackMsg"></p>
+      <a class="btn dark" id="stockDmA" href="https://www.daisomall.co.kr/ds/dst/SCR_DST_0015" target="_blank" rel="noopener">다이소몰에서 매장 재고 확인하기</a>
+      <button class="btn" id="stockCopy" type="button" style="margin-top:7px" data-code="">품번 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="catalog">__CATALOG_JSON__</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('catalog').textContent);
+  var ITEMS = DATA.items || [];
+  /* 공개 API mcp.aka.page 운영 종료(2026-12) → 공개 웹은 같은 도메인 Pages worker(api/...),
+     미니앱은 Flask 백엔드(api/...)가 다이소몰 공식 API를 대신 호출한다. */
+  var MCP = 'api/';
+
+  var BAND_LABEL = {'0-12m':'0~12개월','13-24m':'13~24개월','25-36m':'25~36개월','3-4y':'3~4세','5y+':'5세+'};
+  var BAND_SHORT = {'0-12m':'영아','13-24m':'돌~두돌','25-36m':'두돌~세돌','3-4y':'세돌~네돌','5y+':'다섯 살 이상'};
+  var SKILL_LABEL = {'수·한글·보드게임':'보드게임·학습'};
+  var SKILL_CHIPS = [['all','전체'],['오감·촉감','오감·촉감'],['소근육','소근육'],['언어·인지','언어·인지'],['역할놀이','역할놀이'],['창의·미술','창의·미술'],['수·한글·보드게임','보드게임·학습']];
+  var PRICE_CHIPS = [['all','전체'],['1000','1,000원 이하'],['2000','2,000원 이하'],['3000','3,000원 이하'],['5000','5,000원 이하']];
+  /* 발달 체크(devcheck)에서 ?month=&area= 로 넘어올 때 쓰는 ‘영역 → 교구 분류’ 매핑.
+     다이소 카탈로그에 대근육 분류가 따로 없어 몸놀이는 ‘오감·촉감’(매트·공·감각 놀이) 교구로 안내한다. */
+  var AREA_CHIPS = {
+    gm:  {skill:'오감·촉감', label:'대근육·몸놀이'},
+    fm:  {skill:'소근육', label:'소근육'},
+    lang:{skill:'언어·인지', label:'언어·의사소통'},
+    cog: {skill:'언어·인지', label:'인지'},
+    soc: {skill:'역할놀이', label:'사회성·자조'}
+  };
+
+  var DEV = [
+    {max:2, title:'보고 듣기 시작해요', points:['얼굴에서 20~30cm 거리에서 눈을 맞춰 주세요','고대비 그림과 부드러운 소리가 잘 보여요','손을 입으로 가져가며 세상을 탐색해요'], hint:'소리가 나는 딸랑이와 부드러운 촉감부터'},
+    {max:5, title:'손을 뻗어 잡아요', points:['눈앞의 물건을 향해 손을 뻗어요','잡은 것을 흔들고 입으로 가져가요','뒤집기를 시작해 몸을 굴려요'], hint:'한 손에 쥐는 딸랑이·작은 악기가 딱이에요'},
+    {max:8, title:'앉고 기고, 입으로 탐색', points:['앉아서 두 손을 자유롭게 써요','옮기고 떨어뜨리며 인과를 배워요','촉감이 다른 재질을 좋아해요'], hint:'목욕놀이 인형과 폭신한 퍼즐 매트를 함께'},
+    {max:12, title:'잡고 일어나 첫 낱말', points:['가구를 잡고 일어서요','엄마·아빠 같은 첫 낱말이 나와요','손가락으로 집어 넣고 빼요'], hint:'손가락인형으로 이름을 불러 주세요'},
+    {max:18, title:'걷기 시작, 손끝으로 집기', points:['혼자 몇 걸음 걷고 밀고 당겨요','엄지와 검지로 작은 것을 집어요','어른 행동을 따라 해요'], hint:'끼우는 블록과 첫 스티커가 좋아요'},
+    {max:24, title:'두 단어, 흉내 놀이', points:['두 단어를 이어 말해요','소꿉·청소 흉내를 내요','그림책에서 아는 것을 찾아요'], hint:'낚시놀이·소꿉놀이로 손끝과 흉내를 함께'},
+    {max:30, title:'스스로 하려는 시기', points:['"내가 할래"가 많아져요','색과 모양을 구분해요','간단한 퍼즐을 맞춰요'], hint:'쌓기·숫자놀이·물감을 곁에 두세요'},
+    {max:36, title:'질문이 많아져요', points:['"왜?"를 묻기 시작해요','상상 놀이가 길어져요','가위·숟가락을 스스로 써요'], hint:'역할놀이 세트와 첫 가위 놀이'},
+    {max:48, title:'규칙 놀이의 시작', points:['차례를 기다릴 수 있어요','수를 세고 비교해요','친구와 역할을 나눠요'], hint:'도미노·빙고 같은 첫 보드게임'},
+    {max:60, title:'글자와 숫자에 관심', points:['자기 이름 글자를 알아봐요','만들기를 끝까지 해내요','규칙이 있는 게임을 즐겨요'], hint:'한글·숫자 자석과 48조각 퍼즐'},
+    {max:72, title:'혼자 끝까지 해봐요', points:['계획을 세워 만들기를 해요','지는 것을 견뎌요','설명하는 말이 길어져요'], hint:'전략 보드게임과 입체 퍼즐'},
+    {max:84, title:'설명하고 역할을 나눠요', points:['규칙을 스스로 정해요','추리하고 설명해요','정교한 손작업을 해요'], hint:'추리 게임과 만들기 키트'}
+  ];
+
+  var state = {mode:'pick', band:'all', month:null, skill:'all', price:'all', q:''};
+  var isPublicWeb = /\.(pages\.dev|netlify\.app|vercel\.app|github\.io)$/i.test(location.hostname) || location.protocol === 'file:';
+  var RUNTIME = isPublicWeb ? 'direct' : 'backend';
+
+  /* ── 유틸 ── */
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n){ return Number(n||0).toLocaleString('ko-KR'); }
+  function bandOf(m){ if(m==null) return null; if(m<=12) return '0-12m'; if(m<=24) return '13-24m'; if(m<=36) return '25-36m'; if(m<=60) return '3-4y'; return '5y+'; }
+  /* 이미지: 카탈로그 472종은 HTML 안에 data URI로 내장돼 있어 그대로 쓴다(외부 로드 없음).
+     실시간 검색 결과처럼 바깥 주소가 오면 미니앱(백엔드)에서는 api/img 프록시를 거친다. */
+  function imgSrc(u){ if(!u) return ''; if(String(u).slice(0,5) === 'data:') return u; return RUNTIME === 'backend' ? ('api/img?u=' + encodeURIComponent(u)) : u; }
+  function isDataUri(u){ return String(u||'').slice(0, 5) === 'data:'; }
+  function imgTag(u, cls, alt){
+    if(!u) return '<span class="ph">🧸<i>사진 없음</i></span>';
+    var remote = !isDataUri(u);
+    var fb = RUNTIME === 'backend' ? ' data-fb="' + esc(u) + '"' : '';
+    /* 바깥 CDN 사진은 리퍼러를 보내지 않는다(핫링크 차단 회피) + 실패하면 아래 전역 핸들러가 조용히 치운다. */
+    var rp = remote ? ' referrerpolicy="no-referrer" data-ext="1"' : '';
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(imgSrc(u)) + '"' + fb + rp +
+      ' alt="' + esc(alt||'') + '" loading="lazy" decoding="async">';
+  }
+  /* 바깥 사진 로드 실패 → 빈 자리 대신 '사진 없음' 플레이스홀더(깨진 이미지 아이콘 없이) */
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(!t || t.tagName !== 'IMG' || !t.getAttribute || !t.getAttribute('data-ext')) return;
+    t.removeAttribute('data-ext');
+    var pn = t.parentNode;
+    if(pn && pn.classList && pn.classList.contains('tag-img')){
+      pn.innerHTML = '<span class="ph">🧸<i>사진 없음</i></span>';
+    } else {
+      t.style.visibility = 'hidden';
+    }
+  }, true);
+  /* 실시간 검색 사진: 미니앱 화면에서는 <img src="api/..."> 가 막혀서 fetch → blob URL로 넣는다. */
+  async function hydrateLiveImgs(){
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.tag-img img[data-live-src]'));
+    for(var i = 0; i < imgs.length; i++){
+      var im = imgs[i];
+      var u = im.getAttribute('data-live-src');
+      im.removeAttribute('data-live-src');
+      if(!u) continue;
+      try{
+        var r = await fetch('api/img?u=' + encodeURIComponent(u));
+        if(!r.ok) throw new Error('img ' + r.status);
+        var bl = await r.blob();
+        im.src = URL.createObjectURL(bl);
+      }catch(e){
+        var pn = im.parentNode;
+        if(pn && pn.classList && pn.classList.contains('tag-img')) pn.innerHTML = '<span class="ph">🧸<i>사진 없음</i></span>';
+      }
+    }
+  }
+  var toastTimer;
+  function hideToast(){ var el = $('#toast'); el.classList.remove('on'); }
+  function toast(msg, actLabel, actFn){
+    var el = $('#toast');
+    el.className = 'toast';
+    el.textContent = msg;
+    if(actFn){
+      el.classList.add('act');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 't-act'; b.textContent = actLabel || '되돌리기';
+      b.addEventListener('click', function(){ hideToast(); actFn(); });
+      el.appendChild(b);
+    }
+    var sheetOpen = ['#detailSheet','#cartSheet','#stockSheet'].some(function(s){ return !$(s).hidden; });
+    el.classList.toggle('top', sheetOpen);
+    el.classList.add('on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, actFn ? 5000 : 2000);
+  }
+  function store(key, val){
+    try{ if(val==='__get__') return localStorage.getItem(key); if(val===null) localStorage.removeItem(key); else localStorage.setItem(key, val); }catch(e){ return null; }
+    return null;
+  }
+
+  /* ── 장바구니 ── */
+  var CP = 'daiso.cart.';
+  function cartItems(){
+    var out = [];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(CP)===0){
+          try{ var v = JSON.parse(localStorage.getItem(k)); if(v && v.id) out.push(v); }catch(e){}
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function inCart(id){ return store(CP+id, '__get__') !== null; }
+  function addCart(it){
+    try{ localStorage.setItem(CP+it.id, JSON.stringify({id:String(it.id), name:it.name, price:it.price, img:it.imageUrl||it.thumb||''})); }
+    catch(e){ toast('저장 공간이 부족해 담지 못했어요'); return; }
+    syncCart(); toast('장바구니에 담았어요 · ' + it.name);
+  }
+  function removeCart(id){
+    var nm = '';
+    try{ var v = JSON.parse(localStorage.getItem(CP+id) || 'null'); if(v) nm = v.name || ''; }catch(e){}
+    store(CP+id, null);
+    syncCart();
+    toast(nm ? '뺐어요 · ' + nm : '장바구니에서 뺐어요');
+  }
+  var lastCleared = null;
+  function clearCart(){
+    var items = cartItems();
+    if(!items.length){ toast('담은 교구가 없어요'); return; }
+    lastCleared = items;
+    items.forEach(function(it){ store(CP+it.id, null); });
+    syncCart();
+    var n = items.length;
+    toast(n + '개를 비웠어요', '되돌리기', function(){
+      if(!lastCleared) return;
+      lastCleared.forEach(function(it){ try{ localStorage.setItem(CP + it.id, JSON.stringify(it)); }catch(e){} });
+      lastCleared = null;
+      syncCart();
+      toast('되돌렸어요');
+    });
+  }
+  function syncCart(){
+    var items = cartItems();
+    var total = items.reduce(function(s,i){ return s + Number(i.price||0); }, 0);
+    var bar = $('#cartBar');
+    if(items.length){ bar.hidden = false; $('#cartSum').textContent = items.length + '개 · ' + fmt(total) + '원'; }
+    else { bar.hidden = true; }
+    var grid = $('#grid');
+    if(grid){
+      Array.prototype.forEach.call(grid.querySelectorAll('.tag'), function(card){
+        var id = card.getAttribute('data-id'), on = inCart(id);
+        card.classList.toggle('is-in', on);
+        var b = card.querySelector('.btn-add');
+        if(b){ b.textContent = on ? '담김 ✓' : '담기'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      });
+    }
+    if(!$('#cartSheet').hidden) renderCartSheet();
+    if($('#detailSheet').hidden === false) refreshDetailButtons();
+  }
+
+  function renderCartSheet(){
+    var items = cartItems();
+    var body = $('#cartBody');
+    $('#cartClear').disabled = !items.length;
+    $('#cartCopy').disabled = !items.length;
+    if(!items.length){
+      body.innerHTML = '<div class="cart-empty">아직 담은 교구가 없어요.<br>마음에 드는 카드에서 <b>담기</b>를 누르면 여기에 쌓여요.</div>';
+      return;
+    }
+    var total = items.reduce(function(s,i){ return s + Number(i.price||0); }, 0);
+    var html = '<div class="cart-head"><span class="c-count"><b>' + items.length + '개</b> 담았어요 · ' + fmt(total) + '원</span>' +
+      '<button class="c-clear" data-clearcart="1">전체 비우기</button></div>' +
+      '<ul class="cart-list">' + items.map(function(it){
+      return '<li data-id="' + esc(it.id) + '">' +
+        (it.img || it.thumb ? imgTag(it.img || it.thumb, 'c-thumb', it.name) : '<div class="c-thumb"></div>') +
+        '<div class="c-main"><span class="c-name">' + esc(it.name) + '</span><span class="c-meta">No.' + esc(it.id) + '</span></div>' +
+        '<span class="c-price">' + fmt(it.price) + '원</span>' +
+        '<button class="c-del" data-del="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 빼기" title="빼기">✕</button></li>';
+    }).join('') + '</ul>' +
+    '<div class="cart-total"><span>합계</span><b>' + fmt(total) + '원</b></div>';
+    body.innerHTML = html +
+      '<p class="rowlabel" style="margin-top:16px">이대로 복사할 수 있어요</p>' +
+      '<textarea class="copyarea" id="memoPreview" readonly aria-label="쇼핑 메모">' + esc(memoText()) + '</textarea>';
+  }
+
+  function memoText(){
+    var items = cartItems();
+    var total = items.reduce(function(s,i){ return s + Number(i.price||0); }, 0);
+    var lines = ['[다이소 아기 교구 메모]'];
+    items.forEach(function(it, n){ lines.push((n+1) + '. No.' + it.id + ' ' + it.name + ' — ' + fmt(it.price) + '원'); });
+    lines.push('합계 ' + items.length + '개 · ' + fmt(total) + '원');
+    return lines.join('\n');
+  }
+
+  function copyText(text, doneMsg, failFn){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      if(ok){ toast(doneMsg); return; }
+      if(failFn){ failFn(); return; }
+      toast('복사가 막혀 있으면 메모를 길게 눌러 복사해 주세요.');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+
+  /* ── 연령 탭 / 필터 ── */
+  function renderAgeTabs(){
+    var tabs = [['all','전체'],['0-12m','0~12개월'],['13-24m','13~24개월'],['25-36m','25~36개월'],['3-4y','3~4세'],['5y+','5세+']];
+    $('#ageTabs').innerHTML = tabs.map(function(t){
+      return '<button data-band="' + t[0] + '"' + (state.band===t[0]?' class="on"':'') + '>' + t[1] + '</button>';
+    }).join('');
+  }
+  function renderChips(){
+    $('#skillChips').innerHTML = SKILL_CHIPS.map(function(c){
+      return '<button data-skill="' + esc(c[0]) + '"' + (state.skill===c[0]?' class="on"':'') + '>' + esc(c[1]) + '</button>';
+    }).join('');
+    $('#priceChips').innerHTML = PRICE_CHIPS.map(function(c){
+      return '<button data-price="' + c[0] + '"' + (state.price===c[0]?' class="on"':'') + '>' + c[1] + '</button>';
+    }).join('');
+  }
+
+  function renderDev(){
+    var card = $('#devCard');
+    if(state.month == null){ card.hidden = true; return; }
+    var m = state.month, d = null;
+    for(var i=0;i<DEV.length;i++){ if(m <= DEV[i].max){ d = DEV[i]; break; } }
+    if(!d) d = DEV[DEV.length-1];
+    card.hidden = false;
+    $('#devTitle').textContent = m + '개월 · ' + d.title;
+    $('#devSub').textContent = BAND_SHORT[bandOf(m)] + ' · 추천 교구 ' + filtered().length + '종';
+    $('#devPoints').innerHTML = d.points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+    $('#devHint').textContent = '이 시기엔 ' + d.hint;
+  }
+
+  function filtered(){
+    return ITEMS.filter(function(it){
+      if(state.band !== 'all' && it.ageBand !== state.band) return false;
+      if(state.skill !== 'all' && it.skills.indexOf(state.skill) < 0) return false;
+      if(state.price !== 'all' && Number(it.price) > Number(state.price)) return false;
+      if(state.q){
+        var q = state.q.toLowerCase();
+        if((it.name + ' ' + it.tip + ' ' + it.skills.join(' ')).toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function cardHTML(it){
+    var added = inCart(it.id);
+    var badges = it.skills.slice(0,2).map(function(s){ return '<span class="badge">' + esc(SKILL_LABEL[s]||s) + '</span>'; }).join('');
+    return '<article class="tag' + (added?' is-in':'') + '" data-id="' + esc(it.id) + '" tabindex="0" role="button" aria-label="' + esc(it.name) + ' 자세히 보기">' +
+      '<div class="tag-head"><span class="sku">No.' + esc(it.id) + '</span><span class="band">' + esc(BAND_LABEL[it.ageBand]) + '</span></div>' +
+      '<div class="tag-img">' + imgTag(it.imageUrl || it.thumb, '', it.name) + '</div>' +
+      '<div class="tag-price"><b>' + fmt(it.price) + '</b><span>원</span></div>' +
+      '<h3 class="tag-name">' + esc(it.name) + '</h3>' +
+      '<div class="tag-skills">' + badges + '</div>' +
+      '<p class="tag-tip">' + esc(it.tip) + '</p>' +
+      '<div class="tag-actions"><button class="btn-add" data-act="add" aria-pressed="' + (added?'true':'false') + '">' + (added?'담김 ✓':'담기') + '</button><button class="btn-ghost" data-act="stock">📍 재고</button></div>' +
+    '</article>';
+  }
+
+  function render(){
+    var list = filtered();
+    $('#grid').innerHTML = list.map(cardHTML).join('');
+    var label = state.band === 'all' ? '전체' : BAND_LABEL[state.band];
+    $('#count').innerHTML = '<b>' + list.length + '</b>개 골랐어요 · ' + label + (state.month!=null ? ' · ' + state.month + '개월' : '');
+    $('#empty').hidden = list.length > 0;
+    renderDev();
+  }
+
+  /* ── 상세 시트 ── */
+  var currentDetail = null;
+  function openDetail(id){
+    var it = null;
+    for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].id === id){ it = ITEMS[i]; break; } }
+    if(!it) return;
+    currentDetail = it;
+    $('#detailBody').innerHTML =
+      (it.imageUrl || it.thumb ? imgTag(it.imageUrl || it.thumb, 'detail-img', it.name) : '<div class="detail-img"></div>') +
+      '<div class="detail-price"><b>' + fmt(it.price) + '</b><span>원</span></div>' +
+      '<h2 class="detail-name">' + esc(it.name) + '</h2>' +
+      '<div class="meta"><span class="badge">No.' + esc(it.id) + '</span><span class="badge">' + esc(BAND_LABEL[it.ageBand]) + '</span>' +
+        it.skills.map(function(s){ return '<span class="badge">' + esc(SKILL_LABEL[s]||s) + '</span>'; }).join('') + '</div>' +
+      '<div class="tipbox"><div class="lbl">이 월령에 좋은 이유</div><p>' + esc(it.tip) + '</p></div>' +
+      (it.caution ? '<div class="tipbox warn"><div class="lbl">주의</div><p>' + esc(it.caution) + '</p></div>' : '') ;
+    refreshDetailButtons();
+    $('#detailSheet').hidden = false;
+    hydrateHiRes(it.cdn);
+  }
+  /* 상세 화면 사진은 내장 썸네일로 바로 띄운다. 백엔드가 있으면 320px 캐시본,
+     공개 웹이면 원본 CDN 사진을 리퍼러 없이 시도하고, 실패하거나 느린 회선이면 썸네일을 그대로 둔다. */
+  function netOK(){
+    var c = navigator.connection || {};
+    if(c.saveData) return false;
+    if(/^(slow-2g|2g|3g)$/.test(c.effectiveType || '')) return false;
+    return true;
+  }
+  async function hydrateHiRes(cdn){
+    if(!cdn) return;
+    if(RUNTIME === 'backend'){
+      try{
+        var r = await fetch('api/img?u=' + encodeURIComponent(cdn));
+        if(!r.ok) return;
+        var bl = await r.blob();
+        var im0 = document.querySelector('#detailSheet img.detail-img');
+        if(im0 && currentDetail && currentDetail.cdn === cdn) im0.src = URL.createObjectURL(bl);
+      }catch(e){}
+      return;
+    }
+    if(!netOK()) return;
+    var im = document.querySelector('#detailSheet img.detail-img');
+    if(!im) return;
+    var probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = function(){ if(currentDetail && currentDetail.cdn === cdn) im.src = cdn; };
+    probe.onerror = function(){};
+    probe.src = cdn;
+  }
+  function refreshDetailButtons(){
+    if(!currentDetail) return;
+    var it = currentDetail, added = inCart(it.id);
+    $('#detailFoot').innerHTML =
+      '<button class="btn primary" data-detail-act="add">' + (added?'장바구니에서 빼기 ✕':'장바구니에 담기') + '</button>' +
+      '<button class="btn" data-detail-act="stock" style="flex:0 0 auto;padding-left:14px;padding-right:14px">📍 재고</button>' +
+      '<a class="btn" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=' + encodeURIComponent(it.id) + '" target="_blank" rel="noopener" style="flex:0 0 auto;padding-left:14px;padding-right:14px">상품 정보</a>';
+  }
+  function closeSheets(){
+    ['#detailSheet','#cartSheet','#stockSheet'].forEach(function(s){ $(s).hidden = true; });
+    currentDetail = null;
+  }
+
+  /* ── 재고 ── */
+  var stockItem = null;
+  function apiUrl(kind, params, mode){
+    var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    var m = mode || RUNTIME;
+    return m === 'backend' ? ('api/' + kind + '?' + qs) : (MCP + kind + '?' + qs);
+  }
+  async function apiGet(kind, params){
+    if(RUNTIME === 'backend'){
+      var r = await fetch(apiUrl(kind, params, 'backend'), {cache:'no-store'});
+      if(r.ok) return r.json();
+      if(isPublicWeb){
+        RUNTIME = 'direct';
+        var r2 = await fetch(apiUrl(kind, params, 'direct'), {cache:'no-store'});
+        if(!r2.ok) throw new Error('HTTP ' + r2.status);
+        return r2.json();
+      }
+      throw new Error('HTTP ' + r.status);
+    }
+    var r3 = await fetch(apiUrl(kind, params, 'direct'), {cache:'no-store'});
+    if(!r3.ok) throw new Error('HTTP ' + r3.status);
+    return r3.json();
+  }
+  function floorLabel(v){
+    if(v == null || v === '') return '';
+    var s = String(v);
+    if(s.charAt(0) === '-') return '지하 ' + s.slice(1) + '층';
+    var n = Number(s);
+    if(!isNaN(n)) return n === 0 ? '1층' : (n + '층');
+    return s;
+  }
+  function openStock(it){
+    stockItem = it;
+    $('#stockTitle').textContent = '';
+    $('#stockBody').innerHTML =
+      '<div class="detail-price"><b>' + fmt(it.price) + '</b><span>원</span></div>' +
+      '<h2 class="detail-name" style="font-size:17px">' + esc(it.name) + '</h2>' +
+      '<div class="meta"><span class="badge">No.' + esc(it.id) + '</span></div>' +
+      '<form class="stock-form" id="stockForm"><input type="search" id="storeQ" placeholder="동네·매장명 (예: 강남역, 잠실, 홍대)" autocomplete="off"><button type="submit">조회</button></form>' +
+      '<div id="stockResult"><p class="stock-sum">매장 이름이나 동네를 넣으면 가까운 매장 재고를 찾아 드려요.</p></div>';
+    $('#stockFallback').hidden = true;
+    var last = '';
+    try{ last = sessionStorage.getItem('daiso.store') || ''; }catch(e){}
+    if(last) $('#storeQ').value = last;
+    $('#stockForm').addEventListener('submit', function(ev){ ev.preventDefault(); doStock(it); });
+    $('#stockSheet').hidden = false;
+  }
+  async function doStock(it){
+    var kw = ($('#storeQ').value || '').trim();
+    if(!kw){ toast('동네나 매장명을 넣어 주세요'); return; }
+    try{ sessionStorage.setItem('daiso.store', kw); }catch(e){}
+    var box = $('#stockResult');
+    box.innerHTML = '<p class="stock-sum">' + esc(kw) + ' 근처 매장을 찾는 중…</p>';
+    try{
+      var j = await apiGet('inventory', {productId: it.id, keyword: kw, pageSize: 20});
+      var d = j.data || {};
+      var si = d.storeInventory || {};
+      var stores = si.stores || [];
+      if(!stores.length){
+        box.innerHTML = '<p class="stock-sum">' + esc(kw) + ' 로 찾은 매장이 없어요. 역 이름은 붙여 쓰기로도 한 번 더 시도해 보세요. (예: 강남역 → 강남, 잠실역 → 잠실)</p>';
+        return;
+      }
+      var stockTxt = (d.onlineStock != null) ? ('온라인 재고 <b>' + d.onlineStock + '개</b> · ') : '';
+      var html = '<p class="stock-sum">' + stockTxt + '가까운 매장 <b>' + stores.length + '곳</b> 중 <b>' + (si.inStockCount||0) + '곳</b>에 있어요. 매장을 누르면 진열 위치가 나와요.</p><div class="stores">';
+      html += stores.map(function(s){
+        var q = Number(s.quantity || 0);
+        return '<button class="store" data-code="' + esc(s.storeCode) + '">' +
+          '<span class="s-name">' + esc(s.storeName) + '</span>' +
+          '<span class="s-qty' + (q ? '' : ' zero') + '">' + (q ? q + '개' : '재고없음') + '</span>' +
+          '<span class="s-meta">' + esc((s.distance ? s.distance + 'km · ' : '') + (s.address || '') + (s.openTime ? ' · ' + s.openTime + '~' + s.closeTime : '')) + '</span>' +
+        '</button>';
+      }).join('') + '</div>';
+      box.innerHTML = html;
+      Array.prototype.forEach.call(box.querySelectorAll('.store'), function(btn){
+        btn.addEventListener('click', function(){ showDisplay(it, btn.getAttribute('data-code'), btn); });
+      });
+    }catch(e){
+      box.innerHTML = '<div class="live-note warn">지금은 매장 재고 조회가 응답하지 않아요. <b>품번 ' + esc(it.id) + '</b>만 있으면 매장에서 바로 찾을 수 있어요.</div>';
+      showStockFallback(it, kw);
+    }
+  }
+  async function showDisplay(it, code, btn){
+    if(btn.querySelector('.s-loc')) return;
+    try{
+      var j = await apiGet('display-location', {productId: it.id, storeCode: code});
+      var d = j.data || {};
+      if(d.hasLocation && d.locations && d.locations.length){
+        var loc = d.locations[0];
+        var where = [floorLabel(loc.stairNo), (loc.zoneNo ? loc.zoneNo + '구역' : '')].filter(Boolean).join(' ');
+        btn.insertAdjacentHTML('beforeend', '<span class="s-loc">진열 위치 · ' + esc(where || '매장 문의') + '</span>');
+      } else {
+        btn.insertAdjacentHTML('beforeend', '<span class="s-loc">진열 위치 정보가 없어요 · 직원에게 품번을 보여 주세요</span>');
+      }
+    }catch(e){
+      btn.insertAdjacentHTML('beforeend', '<span class="s-loc">진열 위치를 불러오지 못했어요</span>');
+    }
+  }
+
+  /* ── 폴백: 다이소몰 API가 응답하지 않아도 쓸 수 있는 길 ── */
+  function dmSearchUrl(q){ return 'https://www.daisomall.co.kr/ds/dst/SCR_DST_0015?searchTerm=' + encodeURIComponent(q); }
+  /* 내장 472종 카탈로그에서 검색어 매칭(이름 > 발달영역 > 팁, 모든 단어 포함) */
+  function catalogMatch(q){
+    var terms = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if(!terms.length) return [];
+    var out = [];
+    ITEMS.forEach(function(it){
+      var name = String(it.name || '').toLowerCase();
+      var hay = (it.name + ' ' + (it.skills || []).join(' ') + ' ' + (it.tip || '')).toLowerCase();
+      var sc = 0;
+      for(var i = 0; i < terms.length; i++){
+        if(hay.indexOf(terms[i]) < 0) return;
+        if(name.indexOf(terms[i]) >= 0) sc += 2;
+      }
+      out.push({it: it, s: sc});
+    });
+    out.sort(function(a, b){ return b.s - a.s || Number(a.it.price) - Number(b.it.price); });
+    return out.map(function(o){ return o.it; });
+  }
+  function showLiveFallback(q, on){
+    var box = $('#liveFallback');
+    if(!box) return;
+    if(!on){ box.hidden = true; return; }
+    var url = dmSearchUrl(q);
+    var a = $('#dmSearchA'); if(a) a.setAttribute('href', url);
+    var c = $('#dmSearchCopy'); if(c) c.setAttribute('data-url', url);
+    box.hidden = false;
+  }
+  function numJosa(id){
+    var d = String(id || '').replace(/\D/g, '').slice(-1);
+    return ('0,1,3,6,7,8'.indexOf(d) >= 0) ? '이' : '가';
+  }
+  function showStockFallback(it, kw){
+    var fb = $('#stockFallback');
+    if(!fb) return;
+    $('#stockFallbackMsg').innerHTML = '품번 <b>' + esc(it.id) + '</b>' + numJosa(it.id) + ' 복사됐어요<br>' +
+      '다이소몰에서 매장 재고를 확인하거나, 매장 직원에게 이 품번을 보여 주세요.' +
+      (kw ? ' <span style="color:var(--ink3)">(찾던 매장: ' + esc(kw) + ')</span>' : '');
+    var a = $('#stockDmA'); if(a) a.setAttribute('href', 'https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=' + encodeURIComponent(it.id));
+    var c = $('#stockCopy'); if(c) c.setAttribute('data-code', String(it.id));
+    fb.hidden = false;
+    copyText(String(it.id), '품번 ' + it.id + '를 복사했어요', function(){});
+  }
+
+  /* ── 실시간 검색 ── */
+  var liveItems = [];
+  function isNoise(name){
+    return /\[펫\]|펫[_\s]|강아지|고양이|반려|스크래쳐|캣타워|리드줄|배변|사료|간식|어깨끈/.test(name)
+      || /선크림|비비크림|앰플|토너|에센스|파운데이션|립스틱|마스카라|쿠션팩트|샴푸|린스|세제/.test(name)
+      || /자석 후크|자석 타입|자석형|선정리|커튼 타이|수납함|정리함|행거|액자|걸이|트레이|박스/.test(name);
+  }
+  function liveCardHTML(p){
+    var added = inCart(p.id);
+    var imgHTML = '';
+    if(p.imageUrl){
+      imgHTML = (RUNTIME === 'backend')
+        ? '<img data-live-src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
+        : '<img src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" referrerpolicy="no-referrer" data-ext="1" loading="lazy" decoding="async">';
+    }
+    return '<article class="tag' + (added?' is-in':'') + '" data-live="' + esc(p.id) + '">' +
+      '<div class="tag-head"><span class="sku">No.' + esc(p.id) + '</span><span class="band">' + (p.soldOut ? '품절' : '판매중') + '</span></div>' +
+      '<div class="tag-img">' + (imgHTML || '<span class="ph">🧸<i>사진 없음</i></span>') + '</div>' +
+      '<div class="tag-price"><b>' + fmt(p.price) + '</b><span>원</span></div>' +
+      '<h3 class="tag-name">' + esc(p.name) + '</h3>' +
+      '<div class="tag-actions"><button class="btn-add" data-act="add" aria-pressed="' + (added?'true':'false') + '">' + (added?'담김 ✓':'담기') + '</button><button class="btn-ghost" data-act="stock">📍 재고</button></div>' +
+    '</article>';
+  }
+  async function runLive(){
+    var q = ($('#liveQ').value || '').trim();
+    var note = $('#liveNote'), grid = $('#liveGrid');
+    if(!q){ toast('검색어를 넣어 주세요'); return; }
+    note.className = 'live-note';
+    note.textContent = '「' + q + '」 찾는 중…';
+    grid.innerHTML = '';
+    try{
+      var j = await apiGet('products', {q: q, pageSize: 24});
+      var prods = (j.data && j.data.products) || [];
+      var hide = $('#petFilter').checked;
+      var before = prods.length;
+      liveItems = prods.filter(function(p){ return !(hide && isNoise(p.name)); });
+      var total = (j.meta && j.meta.total) || before;
+      note.className = 'live-note';
+      note.innerHTML = '「<b>' + esc(q) + '</b>」 전체 <b>' + fmt(total) + '개</b> 중 ' + liveItems.length + '개를 보여드려요.' + (hide && before !== liveItems.length ? ' (아기 교구와 무관한 ' + (before - liveItems.length) + '개는 숨겼어요)' : '');
+      grid.innerHTML = liveItems.map(liveCardHTML).join('');
+      hydrateLiveImgs();
+      showLiveFallback(q, false);
+      if(!liveItems.length) note.innerHTML = '「<b>' + esc(q) + '</b>」 결과가 없어요. 다른 단어로 검색해 보세요.';
+    }catch(e){
+      /* 폴백: 다이소 전체 검색 API가 죽었어도 내장 472종에서 먼저 찾아 준다. */
+      var fb = catalogMatch(q);
+      note.className = 'live-note warn';
+      if(fb.length){
+        note.innerHTML = '지금 다이소 전체 검색이 잠시 응답하지 않아요. 대신 <b>내장 카탈로그 472종</b>에 「<b>' + esc(q) + '</b>」 관련 <b>' + fb.length + '개</b>가 있어 보여 드려요.' +
+          (liveItems.length ? '' : ' 아래에서 바로 담거나 품번을 확인하세요.');
+      }else{
+        note.innerHTML = '지금 다이소 전체 검색이 잠시 응답하지 않아요. <b>내장 카탈로그 472종</b>에는 「<b>' + esc(q) + '</b>」가 없어요.<br>' +
+          '다이소몰에서 직접 찾아보시고, <b>월령별 추천</b> 탭은 그대로 쓸 수 있어요.';
+      }
+      grid.innerHTML = fb.map(cardHTML).join('');
+      showLiveFallback(q, true);
+    }
+  }
+
+  /* ── 런타임 감지(미니앱 백엔드 유무) ── */
+  async function detectRuntime(){
+    if(isPublicWeb){ RUNTIME = 'direct'; return; }
+    RUNTIME = 'backend';
+    try{
+      var r = await fetch('api/ping', {cache:'no-store'});
+      if(r.ok){ var j = await r.json(); if(j && j.ok) RUNTIME = 'backend'; }
+    }catch(e){}
+  }
+
+  /* ── 이벤트 ── */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var modeBtn = t.closest ? t.closest('#modes button') : null;
+    if(modeBtn){
+      state.mode = modeBtn.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('#modes button'), function(b){ b.classList.toggle('on', b === modeBtn); });
+      $('#view-pick').hidden = state.mode !== 'pick';
+      $('#view-live').hidden = state.mode !== 'live';
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      return;
+    }
+    var ageBtn = t.closest ? t.closest('#ageTabs button') : null;
+    if(ageBtn){
+      state.band = ageBtn.getAttribute('data-band');
+      state.month = null;
+      renderAgeTabs(); render();
+      return;
+    }
+    var skillBtn = t.closest ? t.closest('#skillChips button') : null;
+    if(skillBtn){ state.skill = skillBtn.getAttribute('data-skill'); renderChips(); render(); return; }
+    var priceBtn = t.closest ? t.closest('#priceChips button') : null;
+    if(priceBtn){ state.price = priceBtn.getAttribute('data-price'); renderChips(); render(); return; }
+
+    var tagCard = t.closest ? t.closest('.tag') : null;
+    if(tagCard){
+      var act = t.closest('button') ? t.closest('button').getAttribute('data-act') : null;
+      var liveId = tagCard.getAttribute('data-live');
+      if(liveId){
+        var lp = null; for(var i=0;i<liveItems.length;i++){ if(String(liveItems[i].id) === liveId){ lp = liveItems[i]; break; } }
+        if(act === 'add' && lp){ addCart({id:lp.id, name:lp.name, price:lp.price, thumb: lp.imageUrl && RUNTIME==='backend' ? '' : (lp.imageUrl||'')}); }
+        if(act === 'stock' && lp){ openStock(lp); }
+        return;
+      }
+      var id = tagCard.getAttribute('data-id');
+      var it = null; for(var k=0;k<ITEMS.length;k++){ if(ITEMS[k].id === id){ it = ITEMS[k]; break; } }
+      if(!it) return;
+      if(act === 'add'){ if(inCart(it.id)) removeCart(it.id); else addCart(it); return; }
+      if(act === 'stock'){ openStock(it); return; }
+      openDetail(id);
+      return;
+    }
+
+    var clr = t.closest ? t.closest('[data-clearcart]') : null;
+    if(clr){ clearCart(); return; }
+
+    var del = t.closest ? t.closest('[data-del]') : null;
+    if(del){ removeCart(del.getAttribute('data-del')); return; }
+
+    var detailAct = t.closest ? t.closest('[data-detail-act]') : null;
+    if(detailAct && currentDetail){
+      var a = detailAct.getAttribute('data-detail-act');
+      if(a === 'add'){ if(inCart(currentDetail.id)) removeCart(currentDetail.id); else addCart(currentDetail); }
+      if(a === 'stock'){ closeSheets(); openStock(currentDetail); }
+      return;
+    }
+
+    if(t.closest && t.closest('[data-close]')){ closeSheets(); return; }
+  });
+
+  /* 이미지 로드 실패 → 폴백 아이콘 */
+  document.addEventListener('error', function(ev){
+    var t = ev.target;
+    if(!(t && t.tagName === 'IMG')) return;
+    var fb = t.getAttribute('data-fb');
+    if(fb && t.getAttribute('src') !== fb){
+      t.removeAttribute('data-fb');
+      t.setAttribute('src', fb);
+      return;
+    }
+    if(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('tag-img')){
+      t.parentNode.innerHTML = '<span class="ph">🧸<i>사진 없음</i></span>';
+    }
+  }, true);
+
+  document.addEventListener('keydown', function(ev){    if(ev.key === 'Escape') closeSheets();
+    if(ev.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('tag')){
+      document.activeElement.click();
+    }
+  });
+
+  $('#monthNum').addEventListener('input', function(){
+    var v = this.value;
+    if(v === ''){ state.month = null; state.band = 'all'; renderAgeTabs(); render(); return; }
+    var m = Math.max(0, Math.min(84, parseInt(v, 10) || 0));
+    state.month = m; state.band = bandOf(m);
+    $('#monthRange').value = m;
+    renderAgeTabs(); render();
+  });
+  $('#monthRange').addEventListener('input', function(){
+    var m = parseInt(this.value, 10);
+    state.month = m; state.band = bandOf(m);
+    $('#monthNum').value = m;
+    renderAgeTabs(); render();
+  });
+  $('#q').addEventListener('input', function(){ state.q = this.value.trim(); render(); });
+  $('#liveForm').addEventListener('submit', function(ev){ ev.preventDefault(); runLive(); });
+  $('#petFilter').addEventListener('change', function(){ if(liveItems.length || $('#liveGrid').children.length) runLive(); });
+
+  function openCartSheet(){
+    var t = $('#toast'); if(t) t.classList.add('top');
+    renderCartSheet();
+    $('#cartSheet').hidden = false;
+  }
+  $('#cartOpen').addEventListener('click', openCartSheet);
+  /* 바 전체를 눌러도 목록이 열린다(✕는 비우기 버튼이라 제외). */
+  $('#cartBar').addEventListener('click', function(ev){
+    if(ev.target.closest && ev.target.closest('#cartQuickClear')) return;
+    openCartSheet();
+  });
+  $('#cartCopy').addEventListener('click', function(){
+    if(!cartItems().length){ toast('담은 교구가 없어요'); return; }
+    copyText(memoText(), '메모를 복사했어요. 매장에서 붙여넣어 보세요.');
+  });
+  $('#cartClear').addEventListener('click', clearCart);
+  $('#cartQuickClear').addEventListener('click', clearCart);
+  $('#dmSearchCopy').addEventListener('click', function(){
+    var url = this.getAttribute('data-url') || dmSearchUrl('');
+    var line = $('#dmSearchUrl');
+    if(line){ line.hidden = false; line.textContent = url; }
+    copyText(url, '다이소몰 검색 주소를 복사했어요. 브라우저에 붙여넣어 주세요.', function(){
+      toast('아래 주소를 길게 눌러 복사해 주세요');
+    });
+  });
+  $('#stockCopy').addEventListener('click', function(){
+    var code = this.getAttribute('data-code') || '';
+    if(!code) return;
+    copyText(code, '품번 ' + code + '를 복사했어요', function(){
+      toast('위에 보이는 품번 숫자를 길게 눌러 복사해 주세요');
+    });
+  });
+  $('#shareBtn').addEventListener('click', function(){
+    var data = {title:'우리 아기 다이소 교구 찾기', text:'개월수에 맞는 다이소 아기 교구를 골라 주는 카탈로그', url: location.href};
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else copyText(location.href, '주소를 복사했어요');
+  });
+
+  /* ── 시작 ── */
+  /* 발달 체크 앱에서 넘어온 주소(?month=18&area=lang&from=devcheck)를 화면 상태로 옮긴다.
+     파라미터가 없으면 기존과 똑같이 동작한다. */
+  function applyParams(){
+    var qs = null;
+    try{ qs = new URLSearchParams(location.search); }catch(e){ qs = null; }
+    if(!qs) return;
+    var mRaw = qs.get('month'), areaRaw = qs.get('area'), skillRaw = qs.get('skill'), from = qs.get('from');
+    var hit = false, chip = null;
+    if(mRaw !== null && mRaw !== ''){
+      var m = parseInt(mRaw, 10);
+      if(!isNaN(m)){
+        m = Math.max(0, Math.min(84, m));
+        state.month = m; state.band = bandOf(m);
+        if($('#monthNum')) $('#monthNum').value = m;
+        if($('#monthRange')) $('#monthRange').value = m;
+        hit = true;
+      }
+    }
+    if(areaRaw && AREA_CHIPS[areaRaw]) chip = AREA_CHIPS[areaRaw].skill;
+    else if(skillRaw){
+      for(var i=0;i<SKILL_CHIPS.length;i++){ if(SKILL_CHIPS[i][0] === skillRaw){ chip = skillRaw; break; } }
+    }
+    if(chip){ state.skill = chip; hit = true; }
+    renderAgeTabs(); renderChips();
+    if(hit && (from === 'devcheck' || areaRaw)){
+      var box = $('#fromCheck');
+      if(box){
+        var bits = [];
+        if(state.month != null) bits.push('<b>' + state.month + '개월</b>');
+        if(areaRaw && AREA_CHIPS[areaRaw]) bits.push(esc(AREA_CHIPS[areaRaw].label) + ' → 다이소 ‘<b>' + esc(chip) + '</b>’ 교구만');
+        else if(chip) bits.push('‘<b>' + esc(chip) + '</b>’ 교구만');
+        box.hidden = false;
+        $('#fromCheckK').textContent = '발달 체크에서 넘어왔어요';
+        $('#fromCheckT').innerHTML = bits.join(' · ');
+      }
+    }
+  }
+
+  applyParams();
+  renderAgeTabs(); renderChips(); syncCart();
+  detectRuntime().then(function(){
+    render();
+    if(RUNTIME === 'backend'){
+      var n = $('#liveNote');
+      if(n) n.innerHTML = '검색어를 넣고 <b>검색</b>을 눌러 주세요. 매장 재고까지 바로 확인돼요.';
+      /* 앱 안에서는 이 페이지의 주소가 다른 사람에게 열리지 않으니 공유 버튼을 숨깁니다. */
+      var sb = $('#shareBtn'); if(sb) sb.style.display = 'none';
+    }
+  });
+})();
+</script>
+</body>
+</html>
