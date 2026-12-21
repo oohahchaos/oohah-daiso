@@ -53,7 +53,8 @@ def build():
     tpl = open(TEMPLATE, encoding="utf-8").read()
     if tpl.count(PLACEHOLDER) != 1:
         raise SystemExit("template placeholder count != 1: %d" % tpl.count(PLACEHOLDER))
-    html = tpl.replace(PLACEHOLDER, payload)
+    built_at = str(data.get("builtAt") or "").replace("-", ".")
+    html = tpl.replace(PLACEHOLDER, payload).replace("__BUILT_AT__", built_at)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
