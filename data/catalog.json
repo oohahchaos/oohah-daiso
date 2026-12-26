@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-21",
+ "builtAt": "2026-12-27",
  "source": "https://www.daisomall.co.kr/ssn/search/SearchGoods",
  "items": [
   {
@@ -6319,6 +6319,71 @@
    ],
    "tip": "끝나면 통에 담아 정리하는 것까지 약속해 주세요.",
    "caution": "작은 구슬·부품이에요. 동생과 함께라면 보호자와 같이 놀이해 주세요."
+  },
+  {
+   "id": "1084470",
+   "name": "조립식 관절 피규어 로봇 핑크",
+   "price": 1000,
+   "cdn": "https://cdn.daisomall.co.kr/file/CMS/20261126/1084470_00_005vtloC46qvT9nWybcOnl.jpg",
+   "ageBand": "13-24m",
+   "skills": [
+    "언어·인지",
+    "역할놀이"
+   ],
+   "tip": "이름을 붙여 주고 무리 지어 놀이하게 해 주세요. 분류와 언어가 같이 자라요. 바닥에 길을 그려 주면 놀이가 오래가요.",
+   "caution": "작은 부품이에요. 36개월 미만 동생이 있으면 보호자와 함께 놀이해 주세요."
+  },
+  {
+   "id": "1084468",
+   "name": "조립식 관절 피규어 로봇 그린",
+   "price": 1000,
+   "cdn": "https://cdn.daisomall.co.kr/file/CMS/20261204/1084468_00_00o5NQNtEgcuECm8JJ5H4y.jpg",
+   "ageBand": "13-24m",
+   "skills": [
+    "언어·인지",
+    "역할놀이"
+   ],
+   "tip": "놀이 후에는 같은 것끼리 모아 정리하게 해 주세요. 바닥에 길을 그려 주면 놀이가 오래가요.",
+   "caution": "작은 부품이에요. 36개월 미만 동생이 있으면 보호자와 함께 놀이해 주세요."
+  },
+  {
+   "id": "1077623",
+   "name": "주물럭 캐릭터 완구 토마토",
+   "price": 2000,
+   "cdn": "https://cdn.daisomall.co.kr/file/PM/20261214/lCbvpKl9ShW9nEmdDlpx1077623_00_01lCbvpKl9ShW9nEmdDlpx.jpg",
+   "ageBand": "13-24m",
+   "skills": [
+    "언어·인지",
+    "역할놀이"
+   ],
+   "tip": "실물 사진이나 영상과 비교해 보세요. 관찰력이 붙어요.",
+   "caution": "작은 피규어예요. 36개월 미만은 보호자와 함께 놀이해 주세요."
+  },
+  {
+   "id": "1077616",
+   "name": "망고 모양 말랑이",
+   "price": 1000,
+   "cdn": "https://cdn.daisomall.co.kr/file/PM/20261120/i2AHP0V53hIvP7ANBO8Y1077616_00_00i2AHP0V53hIvP7ANBO8Y.jpg",
+   "ageBand": "5y+",
+   "skills": [
+    "소근육",
+    "창의·미술"
+   ],
+   "tip": "손으로 만져 보고 느낌을 말로 표현하게 해 주세요.",
+   "caution": "작은 구슬·부품이에요. 동생과 함께라면 보호자와 같이 놀이해 주세요."
+  },
+  {
+   "id": "1077621",
+   "name": "주물럭 캐릭터 완구 복숭아",
+   "price": 2000,
+   "cdn": "https://cdn.daisomall.co.kr/file/PM/20261214/itgwzBbLPc25YTwOcI3V1077621_00_01itgwzBbLPc25YTwOcI3V.jpg",
+   "ageBand": "13-24m",
+   "skills": [
+    "언어·인지",
+    "역할놀이"
+   ],
+   "tip": "이름을 붙여 주고 무리 지어 놀이하게 해 주세요. 분류와 언어가 같이 자라요.",
+   "caution": "작은 피규어예요. 36개월 미만은 보호자와 함께 놀이해 주세요."
   }
  ]
 }
